@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家庭厨房 - 美食菜谱管理</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="logo">🍳</span>
+                <h1>家庭厨房</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-page="home">首页</a></li>
+                <li><a href="#" class="nav-link" data-page="recipes">我的食谱</a></li>
+                <li><a href="#" class="nav-link" data-page="shopping">购物清单</a></li>
+            </ul>
+        </nav>
+
+        <!-- 主内容 -->
+        <main class="main-content">
+            <!-- 首页 -->
+            <section id="home-page" class="page active">
+                <div class="hero">
+                    <div class="hero-bg"></div>
+                    <div class="hero-content">
+                        <h2>记录美味，让每一餐都充满爱</h2>
+                        <p>管理你的菜谱，智能生成购物清单</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" onclick="showPage('add-recipe')">
+                                ➕ 添加食谱
+                            </button>
+                            <button class="btn btn-secondary" onclick="showPage('recipes')">
+                                📖 浏览食谱
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon-wrap">📝</div>
+                        <h3>轻松记录</h3>
+                        <p>记录你喜爱的每一道菜，包括食材和做法</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrap">🛒</div>
+                        <h3>智能清单</h3>
+                        <p>一键生成购物清单，再也不用担心漏买食材</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrap">📊</div>
+                        <h3>营养搭配</h3>
+                        <p>智能分析食材搭配，提供健康建议</p>
+                    </div>
+                </div>
+
+                <div class="quick-recipes">
+                    <h3>⭐ 推荐食谱</h3>
+                    <div id="home-recipes" class="recipe-grid"></div>
+                </div>
+            </section>
+
+            <!-- 食谱列表页 -->
+            <section id="recipes-page" class="page">
+                <div class="page-header">
+                    <h2>我的食谱</h2>
+                    <button class="btn btn-primary" onclick="showPage('add-recipe')">
+                        ➕ 添加食谱
+                    </button>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="recipe-search" placeholder="搜索食谱..." oninput="searchRecipes()">
+                </div>
+
+                <div id="recipes-list" class="recipe-grid"></div>
+                
+                <div id="empty-recipes" class="empty-state" style="display: none;">
+                    <span class="empty-icon">📚</span>
+                    <h3>暂无食谱</h3>
+                    <p>点击上方按钮添加你的第一个食谱吧</p>
+                </div>
+            </section>
+
+            <!-- 添加食谱页 -->
+            <section id="add-recipe-page" class="page">
+                <div class="page-header">
+                    <h2>添加食谱</h2>
+                </div>
+
+                <form id="recipe-form" class="recipe-form">
+                    <div class="form-group">
+                        <label for="recipe-name">菜名 *</label>
+                        <input type="text" id="recipe-name" required placeholder="例如：番茄炒蛋">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipe-category">分类</label>
+                        <select id="recipe-category">
+                            <option value="家常菜">家常菜</option>
+                            <option value="川菜">川菜</option>
+                            <option value="粤菜">粤菜</option>
+                            <option value="素菜">素菜</option>
+                            <option value="甜点">甜点</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipe-servings">份量</label>
+                        <select id="recipe-servings">
+                            <option value="1">1人份</option>
+                            <option value="2" selected>2人份</option>
+                            <option value="3">3人份</option>
+                            <option value="4">4人份</option>
+                            <option value="5">5人份</option>
+                            <option value="6">6人份</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>食材列表 *</label>
+                        <div id="ingredients-list">
+                            <div class="ingredient-row">
+                                <input type="text" class="ingredient-name" placeholder="食材名称">
+                                <input type="text" class="ingredient-amount" placeholder="用量">
+                                <button type="button" class="btn btn-remove" onclick="removeIngredient(this)">×</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-add" onclick="addIngredient()">
+                            ➕ 添加食材
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>做法步骤 *</label>
+                        <div id="steps-list">
+                            <div class="step-row">
+                                <span class="step-number">1.</span>
+                                <textarea class="step-description" placeholder="描述这一步怎么做..."></textarea>
+                                <button type="button" class="btn btn-remove" onclick="removeStep(this)">×</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-add" onclick="addStep()">
+                            ➕ 添加步骤
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipe-notes">备注</label>
+                        <textarea id="recipe-notes" placeholder="一些小贴士或注意事项..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="showPage('recipes')">
+                            取消
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            保存食谱
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 食谱详情页 -->
+            <section id="recipe-detail-page" class="page">
+                <div class="page-header">
+                    <button class="btn btn-back" onclick="showPage('recipes')">← 返回</button>
+                    <h2 id="detail-name">食谱详情</h2>
+                </div>
+                <div id="recipe-detail-content"></div>
+            </section>
+
+            <!-- 购物清单页 -->
+            <section id="shopping-page" class="page">
+                <div class="page-header">
+                    <h2>购物清单</h2>
+                    <button class="btn btn-secondary" onclick="clearShoppingList()">
+                        清空
+                    </button>
+                </div>
+
+                <div id="shopping-stats" class="shopping-stats" style="display: none;">
+                    <div class="stat">
+                        <span class="stat-number" id="total-count">0</span>
+                        <span class="stat-label">总计</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="checked-count">0</span>
+                        <span class="stat-label">已买</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="unchecked-count">0</span>
+                        <span class="stat-label">待买</span>
+                    </div>
+                </div>
+
+                <div id="shopping-list" class="shopping-list"></div>
+                
+                <div id="empty-shopping" class="empty-state">
+                    <span class="empty-icon">🛒</span>
+                    <h3>购物清单是空的</h3>
+                    <p>去食谱页面选择一些菜品吧</p>
+                </div>
+
+                <div id="shopping-actions" class="shopping-actions" style="display: none;">
+                    <button class="btn btn-primary" onclick="copyShoppingList()">
+                        📋 复制清单
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- 通知 -->
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
